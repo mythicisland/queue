@@ -14,8 +14,6 @@ var durationKeys = map[string]bool{
 	"fill_time":          true,
 	"countdown":          true,
 	"max_wait":           true,
-	"relax_after":        true,
-	"every":              true,
 }
 
 func convertDurations(value any, convert func(time.Duration) string) any {

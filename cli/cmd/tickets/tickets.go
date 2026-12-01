@@ -2,7 +2,6 @@ package tickets
 
 import (
 	"errors"
-	"fmt"
 	"maps"
 	"slices"
 	"strings"
@@ -59,17 +58,6 @@ func properties(values map[string]string) string {
 	lines := make([]string, 0, len(values))
 	for _, key := range slices.Sorted(maps.Keys(values)) {
 		lines = append(lines, output.Faint.Render(key+"=")+values[key])
-	}
-	return strings.Join(lines, "\n")
-}
-
-func failures(values map[string]uint32) string {
-	if len(values) == 0 {
-		return output.Faint.Render("none")
-	}
-	lines := make([]string, 0, len(values))
-	for _, key := range slices.Sorted(maps.Keys(values)) {
-		lines = append(lines, fmt.Sprintf("%s %s", key, output.Faint.Render(fmt.Sprintf("%dx", values[key]))))
 	}
 	return strings.Join(lines, "\n")
 }

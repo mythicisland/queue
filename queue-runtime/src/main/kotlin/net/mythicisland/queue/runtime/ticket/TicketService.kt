@@ -19,7 +19,6 @@ import net.mythicisland.queue.shared.logger.Field
 import net.mythicisland.queue.shared.logger.LoggerFactory
 import net.mythicisland.queue.shared.ticket.Ticket
 import net.mythicisland.queue.shared.ticket.TicketState
-import net.mythicisland.queue.shared.type.QueueType
 import java.time.Instant
 import java.util.UUID
 
@@ -48,12 +47,10 @@ class TicketService(
             throw Status.FAILED_PRECONDITION.withDescription("Queue type ${inactive.name} is not active").asException()
         }
 
-        val exceeded = queueTypes.firstOrNull { players.size > it.match.effectivePartySize }
+        val exceeded = queueTypes.firstOrNull { players.size > it.match.maxPlayers }
         if (exceeded != null) {
-            throw invalidArgument("Queue type ${exceeded.name} allows at most ${exceeded.match.effectivePartySize} players per ticket")
+            throw invalidArgument("Queue type ${exceeded.name} allows at most ${exceeded.match.maxPlayers} players per ticket")
         }
-        validateNumberProperties(queueTypes, request.propertiesMap)
-        validateFilters(queueTypes, request.propertiesMap)
 
         val created = Ticket(
             id = UUID.randomUUID().toString(),
@@ -106,9 +103,6 @@ class TicketService(
         val current = store.get(ticketId) ?: return null
         val merged = current.properties - removedKeys + properties
         validateProperties(merged)
-        val queueTypes = current.queueTypes.mapNotNull { types.get(it) }
-        validateNumberProperties(queueTypes, merged)
-        validateFilters(queueTypes, merged)
 
         val updated = current.copy(properties = merged)
         if (!store.replace(current, updated)) {
@@ -154,26 +148,6 @@ class TicketService(
         }
         if (properties.values.any { it.length > MAX_PROPERTY_VALUE_LENGTH }) {
             throw invalidArgument("Property values have at most $MAX_PROPERTY_VALUE_LENGTH characters")
-        }
-    }
-
-    private fun validateNumberProperties(queueTypes: List<QueueType>, properties: Map<String, String>) {
-        for (type in queueTypes) {
-            for (key in type.match.numberProperties) {
-                val value = properties[key]?.toDoubleOrNull()
-                if (value == null || !value.isFinite()) {
-                    throw invalidArgument("Queue type ${type.name} needs the property $key as a number")
-                }
-            }
-        }
-    }
-
-    private fun validateFilters(queueTypes: List<QueueType>, properties: Map<String, String>) {
-        for (type in queueTypes) {
-            val failed = type.match.filters.firstOrNull { !it.accepts(properties) }
-            if (failed != null) {
-                throw invalidArgument("Queue type ${type.name} needs ${failed.describe()}")
-            }
         }
     }
 

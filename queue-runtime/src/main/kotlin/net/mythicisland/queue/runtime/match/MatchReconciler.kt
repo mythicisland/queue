@@ -49,7 +49,7 @@ import kotlin.time.TimeSource
  *
  * - matches with state [MatchState.TRANSFERRING]:
  *   -> transfer the players, delete their tickets and set state to [MatchState.COMPLETED]
- *   -> tickets whose players could not be transferred search again and count as a failure
+ *   -> tickets whose players could not be transferred search again
  */
 class MatchReconciler(
     private val types: QueueTypeRegistry,
@@ -240,9 +240,8 @@ class MatchReconciler(
         }
     }
 
-    private suspend fun reconcile() {
+    internal suspend fun reconcile(now: Instant = Instant.now()) {
         val started = TimeSource.Monotonic.markNow()
-        val now = Instant.now()
         val matches = matchStore.all().sortedBy { it.createdAt }
         for (match in matches) {
             try {
@@ -405,7 +404,7 @@ class MatchReconciler(
                 continue
             }
             if (current.playerIds.none { it in transferred }) {
-                updateTicket(current, current.searching().failed(transferring.queueType))
+                updateTicket(current, current.searching())
                 continue
             }
             val removed = ticketStore.remove(current.id) ?: continue
@@ -448,8 +447,7 @@ class MatchReconciler(
         for (ticket in finished.tickets) {
             val current = ticketStore.get(ticket.id) ?: continue
             if (current.matchId == finished.id) {
-                val searching = current.searching()
-                updateTicket(current, if (state == MatchState.FAILED) searching.failed(finished.queueType) else searching)
+                updateTicket(current, current.searching())
             }
         }
 

@@ -18,7 +18,9 @@ message Ticket {
   google.protobuf.Timestamp countdown_end_time = 7;
   google.protobuf.Timestamp created_at = 8;
   map<string, string> properties = 9;
-  map<string, uint32> failures = 10;
+
+  reserved 10;
+  reserved "failures";
 }
 
 enum TicketState {
@@ -32,15 +34,13 @@ message Match {
   string id = 1;
   string queue_type = 2;
   repeated Ticket tickets = 3;
-  repeated Team teams = 4;
   MatchState state = 5;
   Assignment assignment = 6;
   google.protobuf.Timestamp countdown_end_time = 7;
   google.protobuf.Timestamp created_at = 8;
-}
 
-message Team {
-  repeated string player_ids = 1;
+  reserved 4;
+  reserved "teams";
 }
 
 enum MatchState {
@@ -88,81 +88,10 @@ message MatchConfig {
   uint32 max_players = 2;
   google.protobuf.Duration fill_time = 3;
   google.protobuf.Duration countdown = 4;
-  optional TeamConfig teams = 5;
-  PartyConfig parties = 6;
-  repeated MatchRule rules = 7;
   optional google.protobuf.Duration max_wait = 8;
-  optional uint32 max_failures = 9;
-  repeated MatchFilter filters = 10;
-  optional MatchQuality quality = 11;
-}
 
-message MatchFilter {
-  string key = 1;
-  oneof condition {
-    ValuesFilter values = 2;
-    NumberFilter number = 3;
-    PresenceFilter presence = 4;
-  }
-}
-
-message ValuesFilter {
-  repeated string values = 1;
-}
-
-message NumberFilter {
-  optional double min = 1;
-  optional double max = 2;
-}
-
-message PresenceFilter {
-  bool present = 1;
-}
-
-message MatchQuality {
-  repeated SpreadLimit spread = 1;
-  optional Window team_balance = 2;
-}
-
-message SpreadLimit {
-  string key = 1;
-  Window window = 2;
-}
-
-message Window {
-  double start = 1;
-  double widen = 2;
-  google.protobuf.Duration every = 3;
-  optional double max = 4;
-}
-
-message MatchRule {
-  string key = 1;
-  oneof rule {
-    EqualRule equal = 2;
-    RangeRule range = 3;
-  }
-}
-
-message EqualRule {
-  optional google.protobuf.Duration relax_after = 1;
-}
-
-message RangeRule {
-  double start = 1;
-  double widen = 2;
-  google.protobuf.Duration every = 3;
-  optional double max = 4;
-}
-
-message TeamConfig {
-  uint32 count = 1;
-  uint32 size = 2;
-  optional string balance_by = 3;
-}
-
-message PartyConfig {
-  uint32 max_size = 1;
+  reserved 5, 6, 7, 9, 10, 11;
+  reserved "teams", "parties", "rules", "max_failures", "filters", "quality";
 }
 
 message QueueStats {

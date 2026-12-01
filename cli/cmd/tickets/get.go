@@ -58,7 +58,6 @@ func newGetCommand() *cobra.Command {
 			}
 			fields = append(fields,
 				[2]string{"Properties", properties(ticket.GetProperties())},
-				[2]string{"Failures", failures(ticket.GetFailures())},
 			)
 
 			w := cmd.OutOrStdout()

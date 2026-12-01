@@ -15,9 +15,7 @@ type answers struct {
 	Name      string
 	Group     string
 	Shared    bool
-	WithTeams bool
 	Players   string
-	Teams     string
 	MaxWait   string
 	Confirmed bool
 }
@@ -50,24 +48,7 @@ func QueueType() (manifest.Spec, error) {
 					huh.NewOption("Shared     several matches per server", true),
 				).
 				Value(&a.Shared),
-			huh.NewSelect[bool]().
-				Title("Format").
-				Options(
-					huh.NewOption("Free for all", false),
-					huh.NewOption("Teams", true),
-				).
-				Value(&a.WithTeams),
 		).Title("Create a queue type").Description("Step 2 of 4 · Matches"),
-
-		huh.NewGroup(
-			huh.NewInput().
-				Title("Teams").
-				Description("Number of teams × players per team, e.g. 2x4.").
-				Placeholder("2x4").
-				Prompt("› ").
-				Validate(validTeams).
-				Value(&a.Teams),
-		).Title("Create a queue type").Description("Step 3 of 4 · Players").WithHideFunc(a.isFreeForAll),
 
 		huh.NewGroup(
 			huh.NewInput().
@@ -77,7 +58,7 @@ func QueueType() (manifest.Spec, error) {
 				Prompt("› ").
 				Validate(validPlayers).
 				Value(&a.Players),
-		).Title("Create a queue type").Description("Step 3 of 4 · Players").WithHideFunc(a.hasTeams),
+		).Title("Create a queue type").Description("Step 3 of 4 · Players"),
 
 		huh.NewGroup(
 			huh.NewInput().
@@ -109,11 +90,7 @@ func QueueType() (manifest.Spec, error) {
 
 func (a *answers) spec() manifest.Spec {
 	spec := manifest.Spec{Name: a.Name, Group: a.serverGroup(), Shared: a.Shared}
-	if a.WithTeams {
-		spec.TeamCount, spec.TeamSize, _ = manifest.ParseTeams(a.Teams)
-	} else {
-		spec.MinPlayers, spec.MaxPlayers, _ = manifest.ParsePlayers(a.Players)
-	}
+	spec.MinPlayers, spec.MaxPlayers, _ = manifest.ParsePlayers(a.Players)
 	if a.MaxWait != "" {
 		spec.MaxWait, _ = time.ParseDuration(a.MaxWait)
 	}
@@ -126,9 +103,6 @@ func (a *answers) summary() string {
 		servers = "shared"
 	}
 	players := "players " + a.Players
-	if a.WithTeams {
-		players = "teams " + a.Teams
-	}
 	maxWait := "forever"
 	if a.MaxWait != "" {
 		maxWait = a.MaxWait
@@ -162,14 +136,6 @@ func (a *answers) groupPlaceholder() string {
 	return a.Name
 }
 
-func (a *answers) hasTeams() bool {
-	return a.WithTeams
-}
-
-func (a *answers) isFreeForAll() bool {
-	return !a.WithTeams
-}
-
 func padRight(value string, width int) string {
 	return value + strings.Repeat(" ", max(1, width-len(value)))
 }
@@ -183,11 +149,6 @@ func required(value string) error {
 
 func validPlayers(value string) error {
 	_, _, err := manifest.ParsePlayers(value)
-	return err
-}
-
-func validTeams(value string) error {
-	_, _, err := manifest.ParseTeams(value)
 	return err
 }
 

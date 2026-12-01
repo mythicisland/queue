@@ -23,35 +23,10 @@ const reference = `
 #     accept_timeout: 10s
 # match:
 #   min_players: 2
-#   max_players: 16
-#   teams:                       # replaces min_players and max_players
-#     count: 4
-#     size: 4
-#     balance_by: elo            # ticket property to balance teams by
-#   parties:
-#     max_size: 4
+#   max_players: 16              # also the largest party that can join
 #   fill_time: 15s               # wait for more players once min_players is reached
 #   countdown: 10s
 #   max_wait: 5m                 # tickets are removed after searching this long
-#   max_failures: 3
-#   rules:                       # tickets only match when their properties fit
-#     - key: region
-#       equal:
-#         relax_after: 30s
-#     - key: elo
-#       range: { start: 100, widen: 50, every: 10s, max: 500 }
-#   filters:                     # tickets without a fitting property can't join
-#     - key: version
-#       values: { values: ["1.21"] }
-#     - key: elo
-#       number: { min: 0, max: 3000 }
-#     - key: premium
-#       presence: { present: true }
-#   quality:
-#     spread:
-#       - key: elo
-#         window: { start: 100, widen: 50, every: 10s, max: 500 }
-#     team_balance: { start: 50, widen: 25, every: 10s }
 # properties:
 #   mode: ranked
 # active: true

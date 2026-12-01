@@ -54,9 +54,6 @@ func mode(queueType *queuev1.QueueType) string {
 
 func players(queueType *queuev1.QueueType) string {
 	match := queueType.GetMatch()
-	if match.HasTeams() {
-		return fmt.Sprintf("%dx%d", match.GetTeams().GetCount(), match.GetTeams().GetSize())
-	}
 	if match.GetMinPlayers() == match.GetMaxPlayers() {
 		return strconv.FormatUint(uint64(match.GetMaxPlayers()), 10)
 	}

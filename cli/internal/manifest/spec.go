@@ -13,7 +13,6 @@ import (
 
 var (
 	errPlayers = errors.New("players must look like 2-16 or 8")
-	errTeams   = errors.New("teams must look like 2x4")
 )
 
 type Spec struct {
@@ -22,8 +21,6 @@ type Spec struct {
 	Shared     bool
 	MinPlayers uint32
 	MaxPlayers uint32
-	TeamCount  uint32
-	TeamSize   uint32
 	MaxWait    time.Duration
 }
 
@@ -38,11 +35,6 @@ func (s Spec) QueueType() *queuev1.QueueType {
 	match := queuev1.MatchConfig_builder{
 		MinPlayers: s.MinPlayers,
 		MaxPlayers: s.MaxPlayers,
-	}
-	if s.TeamCount > 0 {
-		match.Teams = queuev1.TeamConfig_builder{Count: s.TeamCount, Size: s.TeamSize}.Build()
-		match.MinPlayers = s.TeamCount * s.TeamSize
-		match.MaxPlayers = 0
 	}
 	if s.MaxWait > 0 {
 		match.MaxWait = durationpb.New(s.MaxWait)
@@ -71,23 +63,6 @@ func ParsePlayers(value string) (uint32, uint32, error) {
 		return 0, 0, errPlayers
 	}
 	return minPlayers, maxPlayers, nil
-}
-
-func ParseTeams(value string) (uint32, uint32, error) {
-	countValue, sizeValue, ok := strings.Cut(value, "x")
-	if !ok {
-		return 0, 0, errTeams
-	}
-
-	count, err := parseCount(countValue)
-	if err != nil {
-		return 0, 0, errTeams
-	}
-	size, err := parseCount(sizeValue)
-	if err != nil {
-		return 0, 0, errTeams
-	}
-	return count, size, nil
 }
 
 func parseCount(value string) (uint32, error) {

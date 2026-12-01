@@ -24,11 +24,11 @@ clikt = "5.2.1"
 protobuf = "4.36.2"
 grpc = "1.86.0"
 grpc-kotlin = "1.5.0"
-queue-protos = "1.5.0.4.20261119194250.946ceb964546"
+queue-protos = "1.5.0.4.20261130193917.2c978fe5ca80"
 
 # Infrastructure
 jnats = "2.27.0"
-simplecloud-api = "0.1.0-platform.62-dev.10.1-bd1dbf3"
+simplecloud-api = "feat-minestom-SNAPSHOT"
 velocity = "4.3.1"
 
 [libraries]
@@ -65,6 +65,7 @@ queue-protos = { module = "build.buf.gen:mythicisland_queue_grpc_kotlin", versio
 # Infrastructure
 jnats = { module = "io.nats:jnats", version.ref = "jnats" }
 simplecloud-api = { module = "app.simplecloud.api:api", version.ref = "simplecloud-api" }
+simplecloud-api-testing = { module = "app.simplecloud.api:testing", version.ref = "simplecloud-api" }
 velocity-api = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
 
 [bundles]

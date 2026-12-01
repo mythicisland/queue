@@ -73,7 +73,7 @@ func newListCommand() *cobra.Command {
 			}
 			output.Table(w, []string{"ID", "QUEUE TYPE", "STATE", "PLAYERS", "SERVER", "AGE"}, rows)
 			output.Footer(w, output.Count(len(matches), "match"), output.Count(total, "player"))
-			output.Next(w, output.Step{Command: "queue matches get <id>", Description: "Show the teams and server of a match"})
+			output.Next(w, output.Step{Command: "queue matches get <id>", Description: "Show the tickets and server of a match"})
 			return nil
 		},
 	}

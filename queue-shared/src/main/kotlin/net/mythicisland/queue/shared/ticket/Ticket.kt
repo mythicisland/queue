@@ -18,7 +18,6 @@ data class Ticket(
     val assignment: Assignment? = null,
     val countdownEndTime: Instant? = null,
     val properties: Map<String, String> = emptyMap(),
-    val failures: Map<String, Int> = emptyMap(),
 ) {
 
     fun getPlayerCount(): Int = playerIds.size
@@ -30,28 +29,17 @@ data class Ticket(
 
     fun searching(): Ticket = copy(state = TicketState.SEARCHING, matchId = null, assignment = null, countdownEndTime = null)
 
-    fun failed(queueType: String): Ticket = copy(failures = failures + (queueType to (failures[queueType] ?: 0) + 1))
-
     fun isSearchingIn(type: QueueType, now: Instant): Boolean {
-        if (!fits(type)) {
+        if (getPlayerCount() > type.match.maxPlayers) {
             return false
         }
-        val maxWait = type.match.maxWait
-        if (maxWait != null && !now.isBefore(createdAt.plus(maxWait))) {
-            return false
-        }
-        val maxFailures = type.match.maxFailures
-        return maxFailures == null || (failures[type.name] ?: 0) < maxFailures
+        val maxWait = type.match.maxWait ?: return true
+        return now.isBefore(createdAt.plus(maxWait))
     }
 
     fun isExpired(types: List<QueueType>, now: Instant): Boolean = types.none { it.active && isSearchingIn(it, now) }
 
     fun isInactive(types: List<QueueType>): Boolean = types.isNotEmpty() && types.none { it.active }
-
-    private fun fits(type: QueueType): Boolean =
-        getPlayerCount() <= type.match.effectivePartySize &&
-            type.match.numberProperties.all { key -> properties[key]?.toDoubleOrNull()?.isFinite() == true } &&
-            type.match.filters.all { it.accepts(properties) }
 
     fun toProto(): TicketProto = ticket {
         id = this@Ticket.id
@@ -73,7 +61,6 @@ data class Ticket(
             nanos = this@Ticket.createdAt.nano
         }
         properties.putAll(this@Ticket.properties)
-        failures.putAll(this@Ticket.failures)
     }
 
     companion object {
@@ -91,7 +78,6 @@ data class Ticket(
                 null
             },
             properties = proto.propertiesMap.toMap(),
-            failures = proto.failuresMap.toMap(),
         )
     }
 

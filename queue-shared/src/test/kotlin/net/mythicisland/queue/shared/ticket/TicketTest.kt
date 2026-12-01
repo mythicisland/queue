@@ -1,16 +1,11 @@
 package net.mythicisland.queue.shared.ticket
 
 import net.mythicisland.queue.shared.type.MatchConfig
-import net.mythicisland.queue.shared.type.MatchFilter
-import net.mythicisland.queue.shared.type.MatchRule
-import net.mythicisland.queue.shared.type.MatchRuleType
-import net.mythicisland.queue.shared.type.PartyConfig
 import net.mythicisland.queue.shared.type.QueueType
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -32,9 +27,9 @@ class TicketTest {
 
     @Test
     fun `a ticket expires once none of its queue types is left`() {
-        val types = listOf(type("ffa", maxWait = 60), type("teams", maxFailures = 1))
+        val types = listOf(type("ffa", maxWait = 60), type("teams", maxWait = 30))
 
-        assertTrue(ticket().failed("teams").isExpired(types, start.plusSeconds(60)))
+        assertTrue(ticket().isExpired(types, start.plusSeconds(60)))
     }
 
     @Test
@@ -43,28 +38,13 @@ class TicketTest {
     }
 
     @Test
-    fun `a ticket expires when its party became too large for all its queue types`() {
-        val types = listOf(type("ffa"), type("teams")).map { it.copy(match = it.match.copy(parties = PartyConfig(maxSize = 1))) }
-
-        assertTrue(ticket(players = 2).isExpired(types, start))
+    fun `a ticket expires when it has more players than all its queue types allow`() {
+        assertTrue(ticket(players = 9).isExpired(listOf(type("ffa"), type("teams")), start))
     }
 
     @Test
-    fun `a ticket stops searching in a queue type that needs a number property it lacks`() {
-        val ffa = type("ffa")
-        val ranked = ffa.copy(match = ffa.match.copy(rules = listOf(MatchRule(type = MatchRuleType.RANGE, key = "rating", start = 100.0))))
-
-        assertFalse(ticket().isSearchingIn(ranked, start))
-        assertTrue(ticket(properties = mapOf("rating" to "1000")).isSearchingIn(ranked, start))
-    }
-
-    @Test
-    fun `a ticket stops searching in a queue type whose filters it does not pass`() {
-        val ffa = type("ffa")
-        val filtered = ffa.copy(match = ffa.match.copy(filters = listOf(MatchFilter(key = "region", values = listOf("eu")))))
-
-        assertFalse(ticket(properties = mapOf("region" to "us")).isSearchingIn(filtered, start))
-        assertTrue(ticket(properties = mapOf("region" to "eu")).isSearchingIn(filtered, start))
+    fun `a ticket with as many players as max_players keeps searching`() {
+        assertTrue(ticket(players = 8).isSearchingIn(type("ffa"), start))
     }
 
     @Test
@@ -94,30 +74,21 @@ class TicketTest {
         assertTrue(ticket().isExpired(types, start.plusSeconds(60)))
     }
 
-    @Test
-    fun `failures are counted per queue type`() {
-        val failed = ticket().failed("ffa").failed("ffa").failed("teams")
-
-        assertEquals(mapOf("ffa" to 2, "teams" to 1), failed.failures)
-    }
-
-    private fun type(name: String, maxWait: Long? = null, maxFailures: Int? = null): QueueType = QueueType(
+    private fun type(name: String, maxWait: Long? = null): QueueType = QueueType(
         name = name,
         match = MatchConfig(
             minPlayers = 2,
             maxPlayers = 8,
             maxWait = if (maxWait == null) null else Duration.ofSeconds(maxWait),
-            maxFailures = maxFailures,
         ),
     )
 
-    private fun ticket(players: Int = 1, properties: Map<String, String> = emptyMap()): Ticket = Ticket(
+    private fun ticket(players: Int = 1): Ticket = Ticket(
         id = UUID.randomUUID().toString(),
         playerIds = List(players) { UUID.randomUUID() },
         queueTypes = listOf("ffa", "teams"),
         state = TicketState.SEARCHING,
         createdAt = start,
-        properties = properties,
     )
 
 }

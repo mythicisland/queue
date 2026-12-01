@@ -1,7 +1,11 @@
 buf.build/gen/go/mythicisland/queue/grpc/go v1.6.2-20261119194250-946ceb964546.1 h1:93Kw8Rl4oRBs3FWqu2ds9Xk1BHMsDT98jy35Y5z2Cic=
 buf.build/gen/go/mythicisland/queue/grpc/go v1.6.2-20261119194250-946ceb964546.1/go.mod h1:y1lWWTpuVY0P3S4YQeuxuwIEDz9EaZ6xMHMjUHrgLSs=
+buf.build/gen/go/mythicisland/queue/grpc/go v1.6.2-20261130193917-2c978fe5ca80.1 h1:1i/YZZkrkBnB/cmVQQqJinteFLFuNEKDjYa6a4N4wTk=
+buf.build/gen/go/mythicisland/queue/grpc/go v1.6.2-20261130193917-2c978fe5ca80.1/go.mod h1:r58303YiDlVMZGJcBVL0is/8K/+KkOnPs9QNj4ugu7g=
 buf.build/gen/go/mythicisland/queue/protocolbuffers/go v1.36.12-20261119194250-946ceb964546.2 h1:BqrBxZj1QBb8Ds6t8eUit+MetASGTwEcbvQCiVvJFn0=
 buf.build/gen/go/mythicisland/queue/protocolbuffers/go v1.36.12-20261119194250-946ceb964546.2/go.mod h1:3/E7IK60nkaBQB5s4hWtb1xay/tcYKljpfWMxExJis4=
+buf.build/gen/go/mythicisland/queue/protocolbuffers/go v1.36.12-20261130193917-2c978fe5ca80.2 h1:+lDlE/MbWTXWcbhDl4uc07dYXFVlt9AIUN0kC0XMOT8=
+buf.build/gen/go/mythicisland/queue/protocolbuffers/go v1.36.12-20261130193917-2c978fe5ca80.2/go.mod h1:3/E7IK60nkaBQB5s4hWtb1xay/tcYKljpfWMxExJis4=
 charm.land/bubbles/v2 v2.0.0 h1:tE3eK/pHjmtrDiRdoC9uGNLgpopOd8fjhEe31B/ai5s=
 charm.land/bubbles/v2 v2.0.0/go.mod h1:rCHoleP2XhU8um45NTuOWBPNVHxnkXKTiZqcclL/qOI=
 charm.land/bubbletea/v2 v2.0.2 h1:4CRtRnuZOdFDTWSff9r8QFt/9+z6Emubz3aDMnf/dx0=

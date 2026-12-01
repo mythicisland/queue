@@ -16,12 +16,12 @@ maven {
 
     repositories {
         register("releases") {
-            url.set("https://repo.mythicisland.club/releases")
+            url.set("https://repo.jskrsh.com/releases")
             username.set(System.getenv("MYTHICISLAND_USERNAME"))
             password.set(System.getenv("MYTHICISLAND_PASSWORD"))
         }
         register("snapshots") {
-            url.set("https://repo.mythicisland.club/snapshots")
+            url.set("https://repo.jskrsh.com/snapshots")
             username.set(System.getenv("MYTHICISLAND_USERNAME"))
             password.set(System.getenv("MYTHICISLAND_PASSWORD"))
         }

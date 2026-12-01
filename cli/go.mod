@@ -3,8 +3,8 @@ module github.com/mythicisland/queue/cli
 go 1.27.4
 
 require (
-	buf.build/gen/go/mythicisland/queue/grpc/go v1.6.2-20261119194250-946ceb964546.1 // indirect
-	buf.build/gen/go/mythicisland/queue/protocolbuffers/go v1.36.12-20261119194250-946ceb964546.2 // indirect
+	buf.build/gen/go/mythicisland/queue/grpc/go v1.6.2-20261130193917-2c978fe5ca80.1 // indirect
+	buf.build/gen/go/mythicisland/queue/protocolbuffers/go v1.36.12-20261130193917-2c978fe5ca80.2 // indirect
 	charm.land/bubbles/v2 v2.0.0 // indirect
 	charm.land/bubbletea/v2 v2.0.2 // indirect
 	charm.land/fang/v2 v2.0.1 // indirect

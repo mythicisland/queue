@@ -3,7 +3,7 @@ package net.mythicisland.queue.runtime
 import app.simplecloud.api.CloudApi
 import io.grpc.BindableService
 import net.mythicisland.queue.runtime.data.QueueDataService
-import net.mythicisland.queue.runtime.event.EventPublisher
+import net.mythicisland.queue.runtime.event.NatsEventPublisher
 import net.mythicisland.queue.runtime.launcher.QueueStartCommand
 import net.mythicisland.queue.runtime.leader.LeaderElection
 import net.mythicisland.queue.runtime.listener.PlayerListener
@@ -42,7 +42,7 @@ class QueueServices(
     private val logger = LoggerFactory.getLogger(QueueServices::class)
 
     private val types = QueueTypeRegistry()
-    private val events = EventPublisher(nats.connection)
+    private val events = NatsEventPublisher(nats.connection)
     private val ticketStore = TicketStore(NatsStore.init(nats, args.ticketsBucket, election, term))
     private val matchStore = MatchStore(NatsStore.init(nats, args.matchesBucket, election, term))
     private val registry = ServerRegistry(api, types)

@@ -1,7 +1,6 @@
 package matches
 
 import (
-	"fmt"
 	"strings"
 	"time"
 
@@ -53,9 +52,6 @@ func newGetCommand() *cobra.Command {
 				if left > 0 {
 					fields = append(fields, [2]string{"Countdown", left.String() + " left"})
 				}
-			}
-			for i, team := range match.GetTeams() {
-				fields = append(fields, [2]string{fmt.Sprintf("Team %d", i+1), strings.Join(team.GetPlayerIds(), "\n")})
 			}
 			tickets := make([]string, 0, len(match.GetTickets()))
 			for _, ticket := range match.GetTickets() {

@@ -13,8 +13,9 @@ allprojects {
     repositories {
         mavenCentral()
         maven("https://repo.simplecloud.app/snapshots")
-        maven("https://repo.mythicisland.club/releases")
-        maven("https://repo.mythicisland.club/snapshots")
+        maven("https://repo.simplecloud.app/dev")
+        maven("https://repo.jskrsh.com/releases")
+        maven("https://repo.jskrsh.com/snapshots")
         maven("https://repo.papermc.io/repository/maven-public/")
         maven("https://buf.build/gen/maven")
     }

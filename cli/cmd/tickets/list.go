@@ -71,7 +71,7 @@ func newListCommand() *cobra.Command {
 			}
 			output.Table(w, []string{"ID", "STATE", "PLAYERS", "QUEUE TYPES", "WAITING"}, rows)
 			output.Footer(w, output.Count(len(tickets), "ticket"), fmt.Sprintf("%d searching", searching), output.Count(players, "player"))
-			output.Next(w, output.Step{Command: "queue tickets get <id>", Description: "Show players, properties and failures of a ticket"})
+			output.Next(w, output.Step{Command: "queue tickets get <id>", Description: "Show players and properties of a ticket"})
 			return nil
 		},
 	}

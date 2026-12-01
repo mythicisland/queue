@@ -21,7 +21,7 @@ enum class TicketDeleteReason {
     DISCONNECTED,
 
     /**
-     * The ticket reached the max wait or max failures of all its queue types.
+     * The ticket reached the max wait of all its queue types.
      */
     EXPIRED,
 

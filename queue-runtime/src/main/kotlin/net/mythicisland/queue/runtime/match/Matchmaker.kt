@@ -56,22 +56,20 @@ class Matchmaker(
     private suspend fun matchmake(type: QueueType) {
         while (true) {
             val now = Instant.now()
-            val selection = TicketSelector.select(type, ticketStore.searching(type.name), now) ?: return
+            val selected = TicketSelector.select(type, ticketStore.searching(type.name), now) ?: return
             val matchId = UUID.randomUUID().toString()
-            val claimed = ticketStore.claim(selection.tickets.map { it.id }, matchId) ?: continue
+            val claimed = ticketStore.claim(selected.map { it.id }, matchId) ?: continue
 
             val match = Match(
                 id = matchId,
                 queueType = type.name,
                 tickets = claimed,
-                teams = selection.teams,
                 state = MatchState.ALLOCATING,
                 createdAt = now,
             )
             matchStore.add(match)
             events.matchCreated(match)
             metrics.recordMatchCreation(match)
-            metrics.recordMatchQuality(type, match)
             for (ticket in claimed) {
                 if (ticketStore.get(ticket.id)?.matchId == matchId) {
                     events.ticketStateChanged(ticket, TicketState.SEARCHING)

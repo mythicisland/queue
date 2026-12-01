@@ -12,6 +12,8 @@ dependencies {
     implementation(libs.grpc.services)
     implementation(libs.bundles.logging)
     implementation(libs.bundles.opentelemetry)
+
+    testImplementation(libs.simplecloud.api.testing)
 }
 
 application {
