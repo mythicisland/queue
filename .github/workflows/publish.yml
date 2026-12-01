@@ -60,7 +60,7 @@ jobs:
 
       - name: Publish to ${{ env.MAVEN_REPOSITORY }}
         env:
-          MYTHICISLAND_USERNAME: ${{ secrets.MYTHICISLAND_USERNAME }}
+          MYTHICISLAND_USER: ${{ secrets.MYTHICISLAND_USER }}
           MYTHICISLAND_PASSWORD: ${{ secrets.MYTHICISLAND_PASSWORD }}
         run: ./gradlew publishAllPublicationsTo${MAVEN_REPOSITORY}Repository
 
