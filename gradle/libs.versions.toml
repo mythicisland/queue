@@ -1,11 +1,11 @@
 [versions]
 # Kotlin
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kotlin-coroutines = "1.11.0"
 
 # Plugins
 shadow = "9.6.1"
-jib = "3.5.4"
+jib = "3.5.6"
 kraken = "1.1.1"
 blossom = "2.2.0"
 
@@ -14,14 +14,14 @@ log4j = "2.26.1"
 slf4j = "2.0.20"
 
 # Telemetry
-opentelemetry = "1.68.0"
+opentelemetry = "1.69.0"
 opentelemetry-instrumentation = "2.33.1-alpha"
 
 # Configuration & CLI
 clikt = "5.2.1"
 
 # gRPC & Protobuf
-protobuf = "4.36.2"
+protobuf = "4.37.0"
 grpc = "1.86.0"
 grpc-kotlin = "1.5.0"
 queue-protos = "1.5.0.4.20261130193917.2c978fe5ca80"
